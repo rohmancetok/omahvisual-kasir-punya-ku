@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Omah Visual — Sistem Operasional</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              900: '#0c4a6e'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .sidebar-scroll::-webkit-scrollbar { width: 4px; }
+    .sidebar-scroll::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 9999px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="hidden fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-xs lg:hidden"></div>
+
+  <!-- Left Sidebar Navigation (Matching Omah Visual Reference) -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-[272px] bg-white border-r border-slate-200 flex flex-col transform -translate-x-full lg:translate-x-0 lg:static lg:h-screen lg:sticky lg:top-0 transition-transform duration-200 ease-out shrink-0">
+    <!-- Brand Logo -->
+    <div class="px-5 pt-5 pb-4 flex items-center justify-between gap-2">
+      <button type="button" data-nav="ringkasan" class="flex items-center gap-2.5 text-left min-w-0">
+        <div class="w-9 h-9 rounded-full bg-neutral-950 text-white flex items-center justify-center shrink-0">
+          <i data-lucide="aperture" class="w-5 h-5"></i>
+        </div>
+        <span class="text-lg font-extrabold tracking-tight text-neutral-950 truncate">Omah Visual</span>
+      </button>
+      <button type="button" id="btn-close-sidebar" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 lg:hidden" aria-label="Tutup Menu">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Scrollable Menu Groups -->
+    <nav class="flex-1 overflow-y-auto sidebar-scroll px-3 pb-4 space-y-5" aria-label="Menu Utama">
+      <div>
+        <p class="px-3 mb-2 text-[11px] font-medium tracking-wider text-slate-400">Operasional</p>
+        <div class="space-y-1">
+          <button type="button" data-nav="ringkasan" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+            <i data-lucide="layout-grid" class="w-4 h-4 shrink-0"></i>
+            <span class="truncate">Ringkasan</span>
+          </button>
+          <button type="button" data-nav="history-invoice" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+            <i data-lucide="clipboard-list" class="w-4 h-4 shrink-0"></i>
+            <span class="truncate">History Invoice</span>
+          </button>
+          <button type="button" data-nav="kalender-sewa" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+            <i data-lucide="calendar" class="w-4 h-4 shrink-0"></i>
+            <span class="truncate">Kalender Sewa</span>
+          </button>
+          <button type="button" data-nav="customer" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13.5px] font-medium transition text-left">
+            <i data-lucide="user-plus" class="w-4 h-4 shrink-0"></i>
+            <span class="flex-1 whitespace-nowrap">Registrasi Customer Baru</span>
+            <span id="sidebar-customer-badge" class="px-1.5 py-0.5 text-[11px] font-semibold rounded-full bg-slate-100 text-slate-600 tabular-nums shrink-0">0</span>
+          </button>
+          <button type="button" data-nav="bikin-nota" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+            <i data-lucide="receipt" class="w-4 h-4 shrink-0"></i>
+            <span class="truncate">Bikin Nota</span>
+          </button>
+          <button type="button" data-nav="catat-bookingan" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+            <i data-lucide="bookmark-plus" class="w-4 h-4 shrink-0"></i>
+            <span class="truncate">Catat Bookingan</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Admin Zone Footer -->
+    <div class="border-t border-slate-200 px-4 py-3.5 bg-white">
+      <p class="text-[11px] font-medium tracking-wider text-slate-400 mb-2.5">Admin Zone</p>
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-full bg-neutral-950 text-white flex items-center justify-center shrink-0">
+            <i data-lucide="aperture" class="w-4 h-4"></i>
+          </div>
+          <div class="min-w-0 leading-tight">
+            <p class="text-xs font-bold text-slate-900 truncate">Owner Omah Visual</p>
+            <p class="text-[11px] text-slate-500 truncate">OWNER &bull; @omahvisual</p>
+          </div>
+        </div>
+        <button type="button" id="btn-admin-info" class="w-8 h-8 rounded-full bg-neutral-950 text-white flex items-center justify-center shrink-0 hover:bg-neutral-800 transition" title="Backup, Export &amp; Info GitHub">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Right Main Workspace -->
+  <div class="flex-1 min-w-0 flex flex-col min-h-screen">
+    <!-- Top Bar -->
+    <header class="bg-white/90 backdrop-blur border-b border-slate-200 sticky top-0 z-20">
+      <div class="px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" id="btn-open-sidebar" class="p-2 -ml-2 rounded-lg text-slate-600 hover:bg-slate-100 lg:hidden" aria-label="Buka Menu">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div class="min-w-0">
+            <h1 id="topbar-title" class="text-base sm:text-lg font-bold text-slate-900 truncate leading-tight">Ringkasan</h1>
+            <p id="topbar-subtitle" class="text-xs text-slate-500 truncate">Panel Operasional Omah Visual</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-medium">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span id="live-clock" class="tabular-nums">--/--/---- --:--:--</span>
+          </div>
+          <button type="button" id="btn-quick-reg" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-neutral-950 rounded-xl hover:bg-neutral-800 transition">
+            <i data-lucide="user-plus" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Customer Baru</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dynamic Area -->
+    <main class="flex-1 px-4 sm:px-6 lg:px-8 py-6 max-w-6xl w-full mx-auto space-y-6">
+
+      <!-- VIEW: RINGKASAN -->
+      <section id="page-ringkasan" class="page-view space-y-6">
+        <div id="kpi-ringkasan" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+              <div>
+                <h2 class="text-sm font-bold text-slate-900">Pendaftaran Customer Terbaru</h2>
+                <p class="text-xs text-slate-500 mt-0.5">5 customer terakhir yang masuk ke sistem</p>
+              </div>
+              <button type="button" data-nav="customer" class="text-xs font-semibold text-slate-900 hover:underline inline-flex items-center gap-1">
+                <span>Buka Registrasi Customer</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+            <div id="ringkasan-recent" class="divide-y divide-slate-100"></div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4 h-fit">
+            <div>
+              <h2 class="text-sm font-bold text-slate-900">Status Modul Operasional</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Tahapan pengembangan web app GitHub Pages</p>
+            </div>
+            <div class="space-y-2.5 text-xs">
+              <button type="button" data-nav="customer" class="w-full flex items-center justify-between p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 transition text-left">
+                <span class="font-semibold text-emerald-900">Registrasi Customer Baru</span>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold">Aktif</span>
+              </button>
+              <button type="button" data-nav="history-invoice" class="w-full flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:bg-slate-100 transition text-left">
+                <span class="font-medium text-slate-700">History Invoice</span>
+                <span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-semibold">Menunggu</span>
+              </button>
+              <button type="button" data-nav="kalender-sewa" class="w-full flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:bg-slate-100 transition text-left">
+                <span class="font-medium text-slate-700">Kalender Sewa</span>
+                <span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-semibold">Menunggu</span>
+              </button>
+              <button type="button" data-nav="bikin-nota" class="w-full flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:bg-slate-100 transition text-left">
+                <span class="font-medium text-slate-700">Bikin Nota</span>
+                <span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-semibold">Menunggu</span>
+              </button>
+              <button type="button" data-nav="catat-bookingan" class="w-full flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:bg-slate-100 transition text-left">
+                <span class="font-medium text-slate-700">Catat Bookingan</span>
+                <span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-semibold">Menunggu</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: DATA CUSTOMER (MODUL 1 FULL) -->
+      <section id="page-customer" class="page-view hidden space-y-6">
+        <!-- Sub-tabs inside Data Customer -->
+        <div class="flex items-center justify-between flex-wrap gap-3">
+          <div class="inline-flex rounded-xl bg-white border border-slate-200 p-1 shadow-xs">
+            <button type="button" data-cust-tab="register" class="cust-tab-btn px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition inline-flex items-center gap-1.5">
+              <i data-lucide="user-plus" class="w-4 h-4"></i>
+              <span>Registrasi Customer</span>
+            </button>
+            <button type="button" data-cust-tab="database" class="cust-tab-btn px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition inline-flex items-center gap-1.5">
+              <i data-lucide="users" class="w-4 h-4"></i>
+              <span>Database Customer</span>
+              <span id="badge-customer-count" class="px-1.5 py-0.5 text-[11px] font-semibold rounded-full bg-slate-100 text-slate-700 tabular-nums">0</span>
+            </button>
+          </div>
+          <button type="button" id="btn-export-csv-top" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 transition">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-600"></i>
+            <span>Export CSV</span>
+          </button>
+        </div>
+
+        <!-- Customer KPI Strip -->
+        <div id="kpi-customer" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+
+        <!-- Sub-view: Register Form -->
+        <div id="cust-view-register" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-5 py-4 bg-slate-50/70 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 id="form-heading" class="text-base font-bold text-slate-900">Formulir Registrasi Customer Baru</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Data otomatis tersimpan ke database lokal browser setelah klik Simpan.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="editing-badge" class="hidden px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold">Mode Edit</span>
+              <button type="button" id="btn-cancel-edit" class="hidden px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-700 hover:bg-slate-50 transition">
+                Batal Edit
+              </button>
+            </div>
+          </div>
+
+          <form id="form-customer" class="p-5 sm:p-6 space-y-6">
+            <input type="hidden" id="edit-customer-id" value="" />
+
+            <!-- Otomatis -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div>
+                <label for="cust-id" class="block text-xs font-semibold text-slate-700 mb-1">ID Customer (Otomatis)</label>
+                <div class="relative">
+                  <i data-lucide="hash" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                  <input id="cust-id" type="text" readonly class="w-full pl-9 pr-3 py-2 text-sm font-bold text-slate-900 bg-white border border-slate-200 rounded-xl tabular-nums cursor-not-allowed focus:outline-none" />
+                </div>
+              </div>
+              <div>
+                <label for="cust-reg-date" class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Registrasi (Real-time Otomatis)</label>
+                <div class="relative">
+                  <i data-lucide="clock" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                  <input id="cust-reg-date" type="text" readonly class="w-full pl-9 pr-3 py-2 text-sm font-medium text-slate-900 bg-white border border-slate-200 rounded-xl tabular-nums cursor-not-allowed focus:outline-none" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Identitas -->
+            <div class="space-y-4">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                <i data-lucide="id-card" class="w-4 h-4 text-slate-700"></i>
+                <span>Identitas Customer</span>
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div>
+                  <label for="cust-nickname" class="block text-xs font-medium text-slate-700 mb-1">Nama Panggilan <span class="text-rose-500">*</span></label>
+                  <input id="cust-nickname" type="text" required placeholder="Contoh: Raka" class="w-full px-3 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-900" />
+                </div>
+                <div class="sm:col-span-1 lg:col-span-2">
+                  <label for="cust-fullname" class="block text-xs font-medium text-slate-700 mb-1">Nama Lengkap (sesuai KTP/SIM) <span class="text-rose-500">*</span></label>
+                  <input id="cust-fullname" type="text" required placeholder="Contoh: Raka Pratama Putra" class="w-full px-3 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-900" />
+                </div>
+                <div class="sm:col-span-2 lg:col-span-2">
+                  <label for="cust-org" class="block text-xs font-medium text-slate-700 mb-1">Tempat Kerja / Sekolah / Vendor</label>
+                  <input id="cust-org" type="text" placeholder="Contoh: Universitas Brawijaya / Studio Visual Malang" class="w-full px-3 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-900" />
+                </div>
+                <div>
+                  <label for="cust-instagram" class="block text-xs font-medium text-slate-700 mb-1">Link URL Instagram</label>
+                  <div class="relative">
+                    <i data-lucide="instagram" class="w-4 h-4 text-pink-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input id="cust-instagram" type="text" placeholder="https://instagram.com/username" class="w-full pl-9 pr-3 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-900" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Kontak -->
+            <div class="space-y-4 pt-2 border-t border-slate-100">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                <i data-lucide="phone" class="w-4 h-4 text-slate-700"></i>
+                <span>Nomor Telepon &amp; Kontak Alternatif</span>
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div>
+                  <label for="cust-phone1" class="block text-xs font-medium text-slate-700 mb-1">No. Tlp Pertama (WA Aktif) <span class="text-rose-500">*</span></label>
+                  <input id="cust-phone1" type="tel" required placeholder="0812xxxxxxxx" class="w-full px-3 py-2.5 text-sm border border-slate-200 rounded-xl tabular-nums focus:outline-none focus:ring-2 focus:ring-slate-900" />
+                </div>
+                <div>
+                  <label for="cust-phone2-name" class="block text-xs font-medium text-slate-700 mb-1">Nama No. Tlp ke-2</label>
+                  <input id="cust-phone2-name" type="text" placeholder="Contoh: Ibu / Rekan Kerja" class="w-full px-3 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-900" />
+                </div>
+                <div>
+                  <label for="cust-phone2" class="block text-xs font-medium text-slate-700 mb-1">No. Tlp ke-2</label>
+                  <input id="cust-phone2" type="tel" placeholder="0857xxxxxxxx" class="w-full px-3 py-2.5 text-sm border border-slate-200 rounded-xl tabular-nums focus:outline-none focus:ring-2 focus:ring-slate-900" />
+                </div>
+                <div>
+                  <label for="cust-relation" class="block text-xs font-medium text-slate-700 mb-1">Hubungan dengan No. Pertama</label>
+                  <input id="cust-relation" type="text" list="relation-suggestions" placeholder="Contoh: Orang Tua" class="w-full px-3 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-900" />
+                  <datalist id="relation-suggestions">
+                    <option value="Orang Tua"></option>
+                    <option value="Suami / Istri"></option>
+                    <option value="Saudara Kandung"></option>
+                    <option value="Teman / Sahabat"></option>
+                    <option value="Rekan Kerja / Tim"></option>
+                  </datalist>
+                </div>
+              </div>
+            </div>
+
+            <!-- Alamat -->
+            <div class="space-y-4 pt-2 border-t border-slate-100">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                <i data-lucide="map-pin" class="w-4 h-4 text-slate-700"></i>
+                <span>Alamat Tempat Tinggal</span>
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="sm:col-span-2 lg:col-span-2">
+                  <label for="cust-address" class="block text-xs font-medium text-slate-700 mb-1">Alamat Lengkap (Jalan / No. / RT-RW) <span class="text-rose-500">*</span></label>
+                  <input id="cust-address" type="text" required placeholder="Contoh: Jl. Tumenggung Suryo No. 18 RT 03/RW 02" class="w-full px-3 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-900" />
+                </div>
+                <div>
+                  <label for="cust-kelurahan" class="block text-xs font-medium text-slate-700 mb-1">Kelurahan / Desa</label>
+                  <input id="cust-kelurahan" type="text" placeholder="Contoh: Bunulrejo" class="w-full px-3 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-900" />
+                </div>
+                <div>
+                  <label for="cust-kecamatan" class="block text-xs font-medium text-slate-700 mb-1">Kecamatan</label>
+                  <input id="cust-kecamatan" type="text" placeholder="Contoh: Blimbing" class="w-full px-3 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-900" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Status & Sumber -->
+            <div class="space-y-4 pt-2 border-t border-slate-100">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                <i data-lucide="badge-percent" class="w-4 h-4 text-slate-700"></i>
+                <span>Status, Diskon &amp; Sumber Informasi</span>
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div>
+                  <label for="cust-source" class="block text-xs font-medium text-slate-700 mb-1">Tahu Omahvisual dari mana? <span class="text-rose-500">*</span></label>
+                  <select id="cust-source" required class="w-full px-3 py-2.5 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-slate-900">
+                    <option value="Instagram">Instagram</option>
+                    <option value="Google Maps">Google Maps</option>
+                    <option value="Rekomendasi Temen">Rekomendasi Temen</option>
+                    <option value="TikTok">TikTok</option>
+                    <option value="Website">Website</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="cust-discount" class="block text-xs font-medium text-slate-700 mb-1">Diskon</label>
+                  <select id="cust-discount" class="w-full px-3 py-2.5 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-slate-900">
+                    <option value="0%">0% (Harga Normal)</option>
+                    <option value="10%">10%</option>
+                    <option value="20%">20%</option>
+                    <option value="30%">30%</option>
+                    <option value="40%">40%</option>
+                    <option value="50%">50%</option>
+                    <option value="60%">60%</option>
+                    <option value="70%">70%</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="cust-status" class="block text-xs font-medium text-slate-700 mb-1">Status Customer <span class="text-rose-500">*</span></label>
+                  <select id="cust-status" required class="w-full px-3 py-2.5 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-slate-900">
+                    <option value="Member">Member</option>
+                    <option value="Non Member" selected>Non Member</option>
+                    <option value="No Verified">No Verified</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="cust-category" class="block text-xs font-medium text-slate-700 mb-1">Keterangan Status Customer <span class="text-rose-500">*</span></label>
+                  <select id="cust-category" required class="w-full px-3 py-2.5 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-slate-900">
+                    <option value="Umum">Umum</option>
+                    <option value="Pelajar/Mahasiswa">Pelajar/Mahasiswa</option>
+                    <option value="Vendor">Vendor</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-slate-200">
+              <span class="text-xs text-slate-500 flex items-center gap-1.5">
+                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+                <span>Kolom bertanda <span class="text-rose-500 font-bold">*</span> wajib diisi.</span>
+              </span>
+              <div class="flex items-center gap-2 justify-end">
+                <button type="button" id="btn-reset-form" class="px-4 py-2.5 text-sm font-medium text-slate-700 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 transition">
+                  Bersihkan Form
+                </button>
+                <button type="submit" id="btn-submit-customer" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-neutral-950 rounded-xl hover:bg-neutral-800 shadow-sm transition">
+                  <i data-lucide="save" class="w-4 h-4"></i>
+                  <span>Simpan Customer</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Sub-view: Database Table -->
+        <div id="cust-view-database" class="hidden space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+            <div class="flex flex-col lg:flex-row lg:items-center gap-3">
+              <div class="relative flex-1">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <input id="search-customer" type="text" placeholder="Cari ID, nama panggilan, nama lengkap, no telp, IG, kelurahan, kecamatan..." class="w-full pl-9 pr-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-900" />
+              </div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <select id="filter-status" class="px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-slate-900">
+                  <option value="ALL">Semua Status</option>
+                  <option value="Member">Member</option>
+                  <option value="Non Member">Non Member</option>
+                  <option value="No Verified">No Verified</option>
+                </select>
+                <select id="filter-category" class="px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-slate-900">
+                  <option value="ALL">Semua Keterangan</option>
+                  <option value="Umum">Umum</option>
+                  <option value="Pelajar/Mahasiswa">Pelajar/Mahasiswa</option>
+                  <option value="Vendor">Vendor</option>
+                </select>
+                <select id="filter-source" class="px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-slate-900">
+                  <option value="ALL">Semua Sumber Info</option>
+                  <option value="Instagram">Instagram</option>
+                  <option value="Google Maps">Google Maps</option>
+                  <option value="Rekomendasi Temen">Rekomendasi Temen</option>
+                  <option value="TikTok">TikTok</option>
+                  <option value="Website">Website</option>
+                </select>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-xs text-slate-500 pt-1 border-t border-slate-100">
+              <span id="db-showing-text">Menampilkan 0 customer</span>
+              <button type="button" id="btn-db-add-new" class="font-semibold text-slate-900 hover:underline inline-flex items-center gap-1">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                <span>Tambah Customer Baru</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="database-container"></div>
+        </div>
+      </section>
+
+      <!-- VIEW: ARSIP & MIGRASI (Functional JSON / CSV) -->
+      <section id="page-arsip" class="page-view hidden space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-neutral-950 text-white flex items-center justify-center"><i data-lucide="hard-drive-download" class="w-5 h-5"></i></div>
+              <div>
+                <h2 class="text-base font-bold text-slate-900">Backup &amp; Export Data</h2>
+                <p class="text-xs text-slate-500">Simpan cadangan database customer dari browser ini.</p>
+              </div>
+            </div>
+            <div class="space-y-2.5">
+              <button type="button" id="btn-export-json" class="w-full flex items-center justify-between px-4 py-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-sm font-medium text-slate-800 transition">
+                <span class="flex items-center gap-2.5"><i data-lucide="download" class="w-4 h-4 text-slate-700"></i> Unduh Backup Lengkap (JSON)</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+              </button>
+              <button type="button" id="btn-export-csv-arsip" class="w-full flex items-center justify-between px-4 py-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-sm font-medium text-slate-800 transition">
+                <span class="flex items-center gap-2.5"><i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-600"></i> Export Excel / Google Sheets (CSV)</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+              </button>
+              <label class="w-full flex items-center justify-between px-4 py-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-sm font-medium text-slate-800 transition cursor-pointer">
+                <span class="flex items-center gap-2.5"><i data-lucide="upload" class="w-4 h-4 text-sky-600"></i> Restore / Import Backup (JSON)</span>
+                <input id="input-import-json" type="file" accept="application/json" class="hidden" />
+                <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+              </label>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-900 flex items-center justify-center"><i data-lucide="globe" class="w-5 h-5"></i></div>
+              <div>
+                <h2 class="text-base font-bold text-slate-900">Hosting Online (GitHub Pages)</h2>
+                <p class="text-xs text-slate-500">Aplikasi ini berupa satu file siap online gratis di GitHub.</p>
+              </div>
+            </div>
+            <ol class="text-xs sm:text-sm text-slate-600 space-y-2 list-decimal pl-5">
+              <li>Buat repository baru di GitHub (misal <code class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-800 text-xs">omahvisual-ops</code>).</li>
+              <li>Upload file HTML ini dan beri nama <code class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-800 text-xs">index.html</code>.</li>
+              <li>Buka <strong>Settings &rarr; Pages</strong>, pilih branch <code class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-800 text-xs">main</code> lalu klik <strong>Save</strong>.</li>
+              <li>Web app langsung bisa dibuka online dari HP atau PC lewat link <code class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-800 text-xs">username.github.io/omahvisual-ops</code>.</li>
+            </ol>
+            <p class="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-3">
+              <strong>Catatan sinkronisasi:</strong> Saat ini penyimpanan memakai browser lokal. Jika nanti ingin data langsung sinkron otomatis antar HP &amp; PC admin, bisa disambungkan ke <strong>Supabase</strong> gratis.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: MODULE PLACEHOLDER (for future phases) -->
+      <section id="page-module-soon" class="page-view hidden">
+        <div class="bg-white rounded-2xl border border-slate-200 p-8 sm:p-10 shadow-sm max-w-2xl mx-auto text-center space-y-4">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-neutral-950 text-white flex items-center justify-center">
+            <i id="soon-icon" data-lucide="layers" class="w-7 h-7"></i>
+          </div>
+          <div class="space-y-1">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-semibold">Tahap Pengembangan Berikutnya</span>
+            <h2 id="soon-title" class="text-xl font-bold text-slate-900">Nama Modul</h2>
+            <p id="soon-desc" class="text-sm text-slate-500 max-w-md mx-auto">Deskripsi modul.</p>
+          </div>
+          <div class="flex items-center justify-center gap-2 pt-2">
+            <button type="button" data-nav="customer" class="px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-neutral-950 rounded-xl hover:bg-neutral-800 transition">
+              Buka Registrasi Customer
+            </button>
+            <button type="button" data-nav="ringkasan" class="px-4 py-2 text-xs sm:text-sm font-medium text-slate-700 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 transition">
+              Kembali ke Ringkasan
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL: Detail Customer -->
+  <div id="modal-detail" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <span id="detail-id" class="text-xs font-bold text-sky-700 tabular-nums">OMV-2026-0001</span>
+          <h3 id="detail-name" class="text-base font-bold text-slate-900">Detail Customer</h3>
+        </div>
+        <button id="btn-close-detail" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="detail-body" class="p-5 overflow-y-auto space-y-4 text-sm"></div>
+      <div class="px-5 py-3.5 border-t border-slate-100 bg-slate-50 flex items-center justify-between gap-2">
+        <button type="button" id="btn-detail-copy" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-xl hover:bg-slate-100 transition">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          <span>Salin Info</span>
+        </button>
+        <button type="button" id="btn-detail-edit" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-neutral-950 rounded-xl hover:bg-neutral-800 transition">
+          <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+          <span>Edit Data</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Confirm Delete -->
+  <div id="modal-confirm" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-sm p-5 space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 id="confirm-title" class="text-sm font-bold text-slate-900">Konfirmasi</h3>
+          <p id="confirm-message" class="text-xs text-slate-600 mt-1"></p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button id="btn-confirm-cancel" class="px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-xl hover:bg-slate-50">Batal</button>
+        <button id="btn-confirm-ok" class="px-3.5 py-2 text-xs font-semibold text-white bg-rose-600 rounded-xl hover:bg-rose-700">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    const STORAGE_KEY = 'omahvisual_customers_v1';
+
+    const MODULE_META = {
+      'ringkasan': { title: 'Ringkasan', subtitle: 'Panel Operasional Omah Visual' },
+      'history-invoice': { title: 'History Invoice', subtitle: 'Riwayat transaksi sewa, status kembali & denda', icon: 'clipboard-list', desc: 'Menu ini disiapkan untuk mencatat dan melacak seluruh history invoice penyewaan kamera beserta status pengambilan dan pengembalian.' },
+      'kalender-sewa': { title: 'Kalender Sewa', subtitle: 'Jadwal booking & ketersediaan unit', icon: 'calendar', desc: 'Menu ini disiapkan untuk memantau jadwal booking unit harian/mingguan agar tidak terjadi bentrok sewa.' },
+      'customer': { title: 'Registrasi Customer Baru', subtitle: 'Formulir pendaftaran & database customer' },
+      'bikin-nota': { title: 'Bikin Nota', subtitle: 'Buat nota / invoice sewa kamera baru', icon: 'receipt', desc: 'Menu ini disiapkan untuk membuat nota sewa lengkap (pilih customer, daftar unit, durasi, diskon otomatis, DP, dan cetak/kirim ke WhatsApp).' },
+      'catat-bookingan': { title: 'Catat Bookingan', subtitle: 'Catat reservasi sewa sebelum pengambilan unit', icon: 'bookmark-plus', desc: 'Menu ini disiapkan untuk mencatat bookingan masuk (customer, jadwal ambil/kembali, unit yang dipesan, dan nominal DP).' },
+      'arsip': { title: 'Backup & Export Data', subtitle: 'Backup JSON, Export CSV & Panduan GitHub Pages' }
+    };
+
+    let state = loadState();
+    let activeNav = 'ringkasan';
+    let activeCustTab = 'register';
+    let currentDetailId = null;
+    let confirmCallback = null;
+    let clockInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.customers)) {
+            return {
+              lastSeq: Number(parsed.lastSeq) || parsed.customers.length,
+              customers: parsed.customers
+            };
+          }
+        }
+      } catch (e) { /* Ignore */ }
+      return { lastSeq: 0, customers: [] };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) { /* Ignore */ }
+    }
+
+    function formatNowDisplay() {
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, '0');
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const yyyy = now.getFullYear();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mi = String(now.getMinutes()).padStart(2, '0');
+      const ss = String(now.getSeconds()).padStart(2, '0');
+      return `${dd}/${mm}/${yyyy} ${hh}:${mi}:${ss}`;
+    }
+
+    function generateNextId() {
+      const year = new Date().getFullYear();
+      let maxNum = state.lastSeq || 0;
+      state.customers.forEach(c => {
+        const m = String(c.id || '').match(/(\d+)$/);
+        if (m) {
+          const n = parseInt(m[1], 10);
+          if (n > maxNum) maxNum = n;
+        }
+      });
+      return `OMV-${year}-${String(maxNum + 1).padStart(4, '0')}`;
+    }
+
+    function normalizePhoneForWA(phone) {
+      let digits = String(phone || '').replace(/\D/g, '');
+      if (digits.startsWith('0')) digits = '62' + digits.slice(1);
+      return digits;
+    }
+
+    function normalizeUrl(url) {
+      const val = String(url || '').trim();
+      if (!val) return '';
+      if (val.startsWith('http://') || val.startsWith('https://')) return val;
+      if (val.startsWith('@')) return `https://instagram.com/${val.slice(1)}`;
+      if (val.includes('instagram.com')) return `https://${val}`;
+      return `https://instagram.com/${val}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const cls = type === 'error' ? 'bg-rose-600 text-white' : type === 'info' ? 'bg-neutral-900 text-white' : 'bg-emerald-600 text-white';
+      const el = document.createElement('div');
+      el.className = `${cls} px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-medium transition-all duration-300 translate-y-2 opacity-0 pointer-events-auto`;
+      el.textContent = msg;
+      container.appendChild(el);
+      requestAnimationFrame(() => el.classList.remove('translate-y-2', 'opacity-0'));
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Info customer disalin.')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Info customer disalin.');
+      } catch (e) {
+        showToast('Gagal menyalin teks.', 'error');
+      }
+      ta.remove();
+    }
+
+    function getStatusStyle(status) {
+      if (status === 'Member') return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      if (status === 'No Verified') return 'bg-rose-50 text-rose-700 border-rose-200';
+      return 'bg-slate-100 text-slate-700 border-slate-200';
+    }
+
+    function updateClockAndAutoFields() {
+      const nowStr = formatNowDisplay();
+      const clockEl = document.getElementById('live-clock');
+      if (clockEl) clockEl.textContent = nowStr;
+      if (!document.getElementById('edit-customer-id').value) {
+        document.getElementById('cust-reg-date').value = nowStr;
+      }
+    }
+
+    function refreshAutoIdIfNew() {
+      if (!document.getElementById('edit-customer-id').value) {
+        document.getElementById('cust-id').value = generateNextId();
+        document.getElementById('cust-reg-date').value = formatNowDisplay();
+      }
+    }
+
+    function toggleMobileSidebar(open) {
+      const sb = document.getElementById('sidebar');
+      const bd = document.getElementById('sidebar-backdrop');
+      sb.classList.toggle('-translate-x-full', !open);
+      bd.classList.toggle('hidden', !open);
+    }
+
+    function navigateTo(key) {
+      activeNav = key;
+      const meta = MODULE_META[key] || MODULE_META['ringkasan'];
+      document.getElementById('topbar-title').textContent = meta.title;
+      document.getElementById('topbar-subtitle').textContent = meta.subtitle;
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        const isActive = btn.dataset.nav === key;
+        if (isActive) {
+          btn.className = 'nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13.5px] font-semibold bg-neutral-950 text-white shadow-xs transition text-left';
+          const badge = btn.querySelector('#sidebar-customer-badge');
+          if (badge) badge.className = 'px-1.5 py-0.5 text-[11px] font-semibold rounded-full bg-white/20 text-white tabular-nums shrink-0';
+        } else {
+          btn.className = 'nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13.5px] font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition text-left';
+          const badge = btn.querySelector('#sidebar-customer-badge');
+          if (badge) badge.className = 'px-1.5 py-0.5 text-[11px] font-semibold rounded-full bg-slate-100 text-slate-600 tabular-nums shrink-0';
+        }
+      });
+
+      document.querySelectorAll('.page-view').forEach(sec => sec.classList.add('hidden'));
+
+      if (key === 'ringkasan') {
+        document.getElementById('page-ringkasan').classList.remove('hidden');
+        renderRingkasan();
+      } else if (key === 'customer') {
+        document.getElementById('page-customer').classList.remove('hidden');
+        switchCustomerTab(activeCustTab);
+      } else if (key === 'arsip') {
+        document.getElementById('page-arsip').classList.remove('hidden');
+      } else {
+        document.getElementById('page-module-soon').classList.remove('hidden');
+        document.getElementById('soon-title').textContent = meta.title;
+        document.getElementById('soon-desc').textContent = meta.desc || '';
+        const iconEl = document.getElementById('soon-icon');
+        if (iconEl) iconEl.setAttribute('data-lucide', meta.icon || 'layers');
+      }
+
+      toggleMobileSidebar(false);
+      updateCounts();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function switchCustomerTab(tab) {
+      activeCustTab = tab;
+      document.querySelectorAll('.cust-tab-btn').forEach(btn => {
+        const active = btn.dataset.custTab === tab;
+        btn.className = active
+          ? 'cust-tab-btn px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-neutral-950 text-white transition inline-flex items-center gap-1.5'
+          : 'cust-tab-btn px-4 py-2 text-xs sm:text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-100 transition inline-flex items-center gap-1.5';
+      });
+      document.getElementById('cust-view-register').classList.toggle('hidden', tab !== 'register');
+      document.getElementById('cust-view-database').classList.toggle('hidden', tab !== 'database');
+      renderCustomerKPI();
+      if (tab === 'register') refreshAutoIdIfNew();
+      else renderDatabase();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function getCustomerCounts() {
+      const total = state.customers.length;
+      const member = state.customers.filter(c => c.status === 'Member').length;
+      const nonMember = state.customers.filter(c => c.status === 'Non Member').length;
+      const noVerified = state.customers.filter(c => c.status === 'No Verified').length;
+      return { total, member, nonMember, noVerified };
+    }
+
+    function updateCounts() {
+      const { total } = getCustomerCounts();
+      const sbBadge = document.getElementById('sidebar-customer-badge');
+      const tabBadge = document.getElementById('badge-customer-count');
+      if (sbBadge) sbBadge.textContent = total;
+      if (tabBadge) tabBadge.textContent = total;
+    }
+
+    function buildKpiMarkup() {
+      const { total, member, nonMember, noVerified } = getCustomerCounts();
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex items-center justify-between">
+          <div>
+            <p class="text-xs font-medium text-slate-500">Total Customer</p>
+            <p class="text-2xl font-bold text-slate-900 mt-0.5 tabular-nums">${total}</p>
+          </div>
+          <span class="w-10 h-10 rounded-xl bg-slate-100 text-slate-900 flex items-center justify-center"><i data-lucide="users" class="w-5 h-5"></i></span>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex items-center justify-between">
+          <div>
+            <p class="text-xs font-medium text-slate-500">Member</p>
+            <p class="text-2xl font-bold text-emerald-700 mt-0.5 tabular-nums">${member}</p>
+          </div>
+          <span class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center"><i data-lucide="badge-check" class="w-5 h-5"></i></span>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex items-center justify-between">
+          <div>
+            <p class="text-xs font-medium text-slate-500">Non Member</p>
+            <p class="text-2xl font-bold text-slate-800 mt-0.5 tabular-nums">${nonMember}</p>
+          </div>
+          <span class="w-10 h-10 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center"><i data-lucide="user" class="w-5 h-5"></i></span>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex items-center justify-between">
+          <div>
+            <p class="text-xs font-medium text-slate-500">No Verified</p>
+            <p class="text-2xl font-bold text-rose-600 mt-0.5 tabular-nums">${noVerified}</p>
+          </div>
+          <span class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center"><i data-lucide="shield-alert" class="w-5 h-5"></i></span>
+        </div>
+      `;
+    }
+
+    function renderRingkasan() {
+      document.getElementById('kpi-ringkasan').innerHTML = buildKpiMarkup();
+      const recent = state.customers.slice(0, 5);
+      const container = document.getElementById('ringkasan-recent');
+      if (recent.length === 0) {
+        container.innerHTML = `<div class="p-8 text-center text-xs sm:text-sm text-slate-500">Belum ada customer terdaftar. Klik <strong>Customer Baru</strong> di kanan atas untuk mulai.</div>`;
+        return;
+      }
+      container.innerHTML = recent.map(c => `
+        <div class="px-5 py-3 flex items-center justify-between gap-3 hover:bg-slate-50 transition">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-bold text-sky-700 tabular-nums">${escapeHtml(c.id)}</span>
+              <span class="text-sm font-semibold text-slate-900 truncate">${escapeHtml(c.nickname)} — ${escapeHtml(c.fullName)}</span>
+              <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full border ${getStatusStyle(c.status)}">${escapeHtml(c.status)}</span>
+            </div>
+            <div class="text-xs text-slate-500 mt-0.5 truncate">${escapeHtml(c.phone1)} &bull; ${escapeHtml(c.category)} &bull; Diskon ${escapeHtml(c.discount)}</div>
+          </div>
+          <button type="button" data-detail="${c.id}" class="shrink-0 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 transition">Detail</button>
+        </div>
+      `).join('');
+      container.querySelectorAll('[data-detail]').forEach(btn => {
+        btn.addEventListener('click', () => openDetailModal(btn.dataset.detail));
+      });
+    }
+
+    function renderCustomerKPI() {
+      document.getElementById('kpi-customer').innerHTML = buildKpiMarkup();
+    }
+
+    function renderDatabase() {
+      const q = document.getElementById('search-customer').value.trim().toLowerCase();
+      const st = document.getElementById('filter-status').value;
+      const cat = document.getElementById('filter-category').value;
+      const src = document.getElementById('filter-source').value;
+
+      const filtered = state.customers.filter(c => {
+        const hay = [c.id, c.nickname, c.fullName, c.org, c.phone1, c.phone2Name, c.phone2, c.address, c.kelurahan, c.kecamatan, c.instagram].join(' ').toLowerCase();
+        return (!q || hay.includes(q)) &&
+               (st === 'ALL' || c.status === st) &&
+               (cat === 'ALL' || c.category === cat) &&
+               (src === 'ALL' || c.source === src);
+      });
+
+      document.getElementById('db-showing-text').textContent = `Menampilkan ${filtered.length} dari ${state.customers.length} customer`;
+      const container = document.getElementById('database-container');
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center">
+            <div class="w-12 h-12 mx-auto rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mb-3">
+              <i data-lucide="user-x" class="w-6 h-6"></i>
+            </div>
+            <p class="text-sm font-semibold text-slate-800">Tidak ada data customer</p>
+            <p class="text-xs text-slate-500 mt-1">Tambahkan customer baru atau ubah kata kunci pencarian.</p>
+          </div>
+        `;
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[880px]">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  <th class="px-4 py-3">ID &amp; Tanggal</th>
+                  <th class="px-4 py-3">Nama &amp; Instansi</th>
+                  <th class="px-4 py-3">Kontak &amp; IG</th>
+                  <th class="px-4 py-3">Wilayah</th>
+                  <th class="px-4 py-3">Status &amp; Diskon</th>
+                  <th class="px-4 py-3">Sumber Info</th>
+                  <th class="px-4 py-3 text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-sm">
+                ${filtered.map(c => {
+                  const igUrl = normalizeUrl(c.instagram);
+                  const waUrl = `https://wa.me/${normalizePhoneForWA(c.phone1)}`;
+                  return `
+                    <tr class="hover:bg-slate-50/70 transition">
+                      <td class="px-4 py-3.5 align-top whitespace-nowrap">
+                        <div class="font-bold text-sky-700 text-xs tabular-nums">${escapeHtml(c.id)}</div>
+                        <div class="text-[11px] text-slate-400 tabular-nums mt-0.5">${escapeHtml(c.regDate)}</div>
+                      </td>
+                      <td class="px-4 py-3.5 align-top">
+                        <div class="font-semibold text-slate-900">${escapeHtml(c.fullName)} <span class="font-normal text-slate-500">(${escapeHtml(c.nickname)})</span></div>
+                        <div class="text-xs text-slate-500 mt-0.5">${escapeHtml(c.org || '-')}</div>
+                      </td>
+                      <td class="px-4 py-3.5 align-top whitespace-nowrap">
+                        <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-emerald-700 hover:underline tabular-nums inline-flex items-center gap-1">
+                          <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>${escapeHtml(c.phone1)}
+                        </a>
+                        ${igUrl ? `<div><a href="${escapeHtml(igUrl)}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-pink-600 hover:underline inline-flex items-center gap-1 mt-0.5"><i data-lucide="instagram" class="w-3 h-3"></i>Instagram</a></div>` : ''}
+                      </td>
+                      <td class="px-4 py-3.5 align-top text-xs text-slate-600">${escapeHtml(c.kelurahan || '-')}${c.kecamatan ? ', ' + escapeHtml(c.kecamatan) : ''}</td>
+                      <td class="px-4 py-3.5 align-top whitespace-nowrap">
+                        <div class="flex items-center gap-1.5">
+                          <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full border ${getStatusStyle(c.status)}">${escapeHtml(c.status)}</span>
+                          <span class="px-1.5 py-0.5 text-[11px] font-bold rounded bg-slate-100 text-slate-800">${escapeHtml(c.discount)}</span>
+                        </div>
+                        <div class="text-[11px] text-slate-500 mt-1">${escapeHtml(c.category)}</div>
+                      </td>
+                      <td class="px-4 py-3.5 align-top text-xs text-slate-600 whitespace-nowrap">${escapeHtml(c.source)}</td>
+                      <td class="px-4 py-3.5 align-top">
+                        <div class="flex items-center justify-center gap-1">
+                          <button data-detail="${c.id}" class="p-1.5 rounded-lg text-slate-500 hover:text-sky-600 hover:bg-sky-50 transition" title="Lihat Detail"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                          <button data-edit="${c.id}" class="p-1.5 rounded-lg text-slate-500 hover:text-amber-600 hover:bg-amber-50 transition" title="Edit"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                          <button data-delete="${c.id}" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition" title="Hapus"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                        </div>
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      container.querySelectorAll('[data-detail]').forEach(btn => btn.addEventListener('click', () => openDetailModal(btn.dataset.detail)));
+      container.querySelectorAll('[data-edit]').forEach(btn => btn.addEventListener('click', () => loadIntoFormForEdit(btn.dataset.edit)));
+      container.querySelectorAll('[data-delete]').forEach(btn => btn.addEventListener('click', () => deleteCustomerConfirm(btn.dataset.delete)));
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openDetailModal(id) {
+      const c = state.customers.find(x => x.id === id);
+      if (!c) return;
+      currentDetailId = id;
+      document.getElementById('detail-id').textContent = c.id;
+      document.getElementById('detail-name').textContent = `${c.fullName} (${c.nickname})`;
+      const igUrl = normalizeUrl(c.instagram);
+      const wa1 = `https://wa.me/${normalizePhoneForWA(c.phone1)}`;
+      const wa2 = c.phone2 ? `https://wa.me/${normalizePhoneForWA(c.phone2)}` : '';
+
+      document.getElementById('detail-body').innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-1 text-xs font-semibold rounded-full border ${getStatusStyle(c.status)}">${escapeHtml(c.status)}</span>
+          <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-slate-100 text-slate-700">${escapeHtml(c.category)}</span>
+          <span class="px-2.5 py-1 text-xs font-bold rounded-full bg-slate-900 text-white">Diskon ${escapeHtml(c.discount)}</span>
+          <span class="text-xs text-slate-400 ml-auto tabular-nums">Daftar: ${escapeHtml(c.regDate)}</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-slate-50">
+            <span class="text-slate-500 block">Tempat Kerja / Sekolah / Vendor</span>
+            <span class="font-semibold text-slate-900 mt-0.5 block">${escapeHtml(c.org || '-')}</span>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50">
+            <span class="text-slate-500 block">Tahu Omahvisual dari</span>
+            <span class="font-semibold text-slate-900 mt-0.5 block">${escapeHtml(c.source)}</span>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50">
+            <span class="text-slate-500 block">No. Tlp Pertama</span>
+            <a href="${wa1}" target="_blank" rel="noopener noreferrer" class="font-bold text-emerald-700 hover:underline mt-0.5 inline-flex items-center gap-1 tabular-nums">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>${escapeHtml(c.phone1)}
+            </a>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50">
+            <span class="text-slate-500 block">Kontak ke-2 (${escapeHtml(c.relation || '-')})</span>
+            ${c.phone2 ? `<a href="${wa2}" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-900 hover:underline mt-0.5 block tabular-nums">${escapeHtml(c.phone2Name || '-')} • ${escapeHtml(c.phone2)}</a>` : `<span class="font-semibold text-slate-400 mt-0.5 block">-</span>`}
+          </div>
+          <div class="sm:col-span-2 p-3 rounded-xl bg-slate-50">
+            <span class="text-slate-500 block">Alamat Lengkap</span>
+            <span class="font-semibold text-slate-900 mt-0.5 block">${escapeHtml(c.address)}${c.kelurahan ? ', Kel. ' + escapeHtml(c.kelurahan) : ''}${c.kecamatan ? ', Kec. ' + escapeHtml(c.kecamatan) : ''}</span>
+          </div>
+          <div class="sm:col-span-2 p-3 rounded-xl bg-slate-50">
+            <span class="text-slate-500 block">Instagram</span>
+            ${igUrl ? `<a href="${escapeHtml(igUrl)}" target="_blank" rel="noopener noreferrer" class="font-semibold text-pink-600 hover:underline mt-0.5 inline-flex items-center gap-1 break-all"><i data-lucide="instagram" class="w-3.5 h-3.5 shrink-0"></i>${escapeHtml(c.instagram)}</a>` : `<span class="text-slate-400 mt-0.5 block">-</span>`}
+          </div>
+        </div>
+      `;
+      document.getElementById('modal-detail').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function loadIntoFormForEdit(id) {
+      const c = state.customers.find(x => x.id === id);
+      if (!c) return;
+      document.getElementById('modal-detail').classList.add('hidden');
+      activeCustTab = 'register';
+      navigateTo('customer');
+
+      document.getElementById('edit-customer-id').value = c.id;
+      document.getElementById('cust-id').value = c.id;
+      document.getElementById('cust-reg-date').value = c.regDate;
+      document.getElementById('cust-nickname').value = c.nickname;
+      document.getElementById('cust-fullname').value = c.fullName;
+      document.getElementById('cust-org').value = c.org || '';
+      document.getElementById('cust-phone1').value = c.phone1;
+      document.getElementById('cust-phone2-name').value = c.phone2Name || '';
+      document.getElementById('cust-phone2').value = c.phone2 || '';
+      document.getElementById('cust-relation').value = c.relation || '';
+      document.getElementById('cust-address').value = c.address;
+      document.getElementById('cust-kelurahan').value = c.kelurahan || '';
+      document.getElementById('cust-kecamatan').value = c.kecamatan || '';
+      document.getElementById('cust-instagram').value = c.instagram || '';
+      document.getElementById('cust-source').value = c.source;
+      document.getElementById('cust-discount').value = c.discount;
+      document.getElementById('cust-status').value = c.status;
+      document.getElementById('cust-category').value = c.category;
+
+      document.getElementById('form-heading').textContent = `Edit Customer: ${c.id}`;
+      document.getElementById('editing-badge').classList.remove('hidden');
+      document.getElementById('btn-cancel-edit').classList.remove('hidden');
+      document.getElementById('btn-submit-customer').innerHTML = `<i data-lucide="check" class="w-4 h-4"></i><span>Simpan Perubahan</span>`;
+      if (window.lucide) lucide.createIcons();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetCustomerForm() {
+      document.getElementById('form-customer').reset();
+      document.getElementById('edit-customer-id').value = '';
+      document.getElementById('cust-status').value = 'Non Member';
+      document.getElementById('cust-discount').value = '0%';
+      document.getElementById('form-heading').textContent = 'Formulir Registrasi Customer Baru';
+      document.getElementById('editing-badge').classList.add('hidden');
+      document.getElementById('btn-cancel-edit').classList.add('hidden');
+      document.getElementById('btn-submit-customer').innerHTML = `<i data-lucide="save" class="w-4 h-4"></i><span>Simpan Customer</span>`;
+      refreshAutoIdIfNew();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function deleteCustomerConfirm(id) {
+      const c = state.customers.find(x => x.id === id);
+      if (!c) return;
+      document.getElementById('confirm-title').textContent = 'Hapus Data Customer?';
+      document.getElementById('confirm-message').textContent = `Data "${c.fullName}" (${c.id}) akan dihapus dari database lokal.`;
+      confirmCallback = () => {
+        state.customers = state.customers.filter(x => x.id !== id);
+        saveState();
+        updateCounts();
+        renderCustomerKPI();
+        renderRingkasan();
+        renderDatabase();
+        refreshAutoIdIfNew();
+        showToast('Data customer dihapus.');
+      };
+      document.getElementById('modal-confirm').classList.remove('hidden');
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportCSV() {
+      const headers = [
+        'ID Customer', 'Tanggal Registrasi', 'Nama Panggilan', 'Nama Lengkap',
+        'Tempat Kerja/Sekolah/Vendor', 'No Tlp Pertama', 'Nama No Tlp ke-2',
+        'No Tlp ke-2', 'Hubungan', 'Alamat', 'Kelurahan', 'Kecamatan',
+        'Link URL Instagram', 'Sumber Informasi', 'Diskon', 'Status Customer',
+        'Keterangan Status Customer'
+      ];
+      const rows = state.customers.map(c => [
+        c.id, c.regDate, c.nickname, c.fullName, c.org, c.phone1,
+        c.phone2Name, c.phone2, c.relation, c.address, c.kelurahan,
+        c.kecamatan, c.instagram, c.source, c.discount, c.status, c.category
+      ].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
+      const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const d = new Date();
+      downloadFile(`omahvisual-customers-${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}.csv`, csv, 'text/csv;charset=utf-8;');
+      showToast('File CSV customer berhasil diunduh.');
+    }
+
+    function exportJSON() {
+      const json = JSON.stringify({ exportedAt: new Date().toISOString(), lastSeq: state.lastSeq, customers: state.customers }, null, 2);
+      downloadFile('backup-omahvisual-customers.json', json, 'application/json');
+      showToast('Backup JSON berhasil diunduh.');
+    }
+
+    function initEvents() {
+      document.querySelectorAll('[data-nav]').forEach(btn => {
+        btn.addEventListener('click', () => navigateTo(btn.dataset.nav));
+      });
+
+      document.getElementById('btn-open-sidebar').addEventListener('click', () => toggleMobileSidebar(true));
+      document.getElementById('btn-close-sidebar').addEventListener('click', () => toggleMobileSidebar(false));
+      document.getElementById('sidebar-backdrop').addEventListener('click', () => toggleMobileSidebar(false));
+
+      document.getElementById('btn-quick-reg').addEventListener('click', () => {
+        resetCustomerForm();
+        activeCustTab = 'register';
+        navigateTo('customer');
+      });
+
+      document.getElementById('btn-admin-info').addEventListener('click', () => {
+        navigateTo('arsip');
+        showToast('Buka Backup JSON / Export CSV & info GitHub Pages.', 'info');
+      });
+
+      document.querySelectorAll('.cust-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchCustomerTab(btn.dataset.custTab));
+      });
+
+      document.getElementById('btn-db-add-new').addEventListener('click', () => {
+        resetCustomerForm();
+        switchCustomerTab('register');
+      });
+
+      document.getElementById('btn-cancel-edit').addEventListener('click', resetCustomerForm);
+      document.getElementById('btn-reset-form').addEventListener('click', resetCustomerForm);
+
+      document.getElementById('form-customer').addEventListener('submit', e => {
+        e.preventDefault();
+        const editingId = document.getElementById('edit-customer-id').value;
+        const isEdit = Boolean(editingId);
+        const nowStr = formatNowDisplay();
+
+        const record = {
+          id: isEdit ? editingId : generateNextId(),
+          regDate: isEdit ? document.getElementById('cust-reg-date').value : nowStr,
+          nickname: document.getElementById('cust-nickname').value.trim(),
+          fullName: document.getElementById('cust-fullname').value.trim(),
+          org: document.getElementById('cust-org').value.trim(),
+          phone1: document.getElementById('cust-phone1').value.trim(),
+          phone2Name: document.getElementById('cust-phone2-name').value.trim(),
+          phone2: document.getElementById('cust-phone2').value.trim(),
+          relation: document.getElementById('cust-relation').value.trim(),
+          address: document.getElementById('cust-address').value.trim(),
+          kelurahan: document.getElementById('cust-kelurahan').value.trim(),
+          kecamatan: document.getElementById('cust-kecamatan').value.trim(),
+          instagram: document.getElementById('cust-instagram').value.trim(),
+          source: document.getElementById('cust-source').value,
+          discount: document.getElementById('cust-discount').value,
+          status: document.getElementById('cust-status').value,
+          category: document.getElementById('cust-category').value
+        };
+
+        if (isEdit) {
+          const idx = state.customers.findIndex(c => c.id === editingId);
+          if (idx >= 0) state.customers[idx] = record;
+          showToast(`Data ${record.fullName} berhasil diperbarui.`);
+        } else {
+          state.customers.unshift(record);
+          const m = record.id.match(/(\d+)$/);
+          if (m) state.lastSeq = Math.max(state.lastSeq, parseInt(m[1], 10));
+          showToast(`Customer ${record.nickname} (${record.id}) berhasil disimpan!`);
+        }
+
+        saveState();
+        resetCustomerForm();
+        updateCounts();
+        renderCustomerKPI();
+        renderRingkasan();
+        if (activeCustTab === 'database') renderDatabase();
+      });
+
+      ['search-customer', 'filter-status', 'filter-category', 'filter-source'].forEach(id => {
+        document.getElementById(id).addEventListener('input', renderDatabase);
+        document.getElementById(id).addEventListener('change', renderDatabase);
+      });
+
+      document.getElementById('btn-close-detail').addEventListener('click', () => {
+        document.getElementById('modal-detail').classList.add('hidden');
+      });
+      document.getElementById('btn-detail-edit').addEventListener('click', () => {
+        if (currentDetailId) loadIntoFormForEdit(currentDetailId);
+      });
+      document.getElementById('btn-detail-copy').addEventListener('click', () => {
+        const c = state.customers.find(x => x.id === currentDetailId);
+        if (!c) return;
+        copyText([
+          `ID: ${c.id}`,
+          `Nama: ${c.fullName} (${c.nickname})`,
+          `Instansi: ${c.org || '-'}`,
+          `No. Tlp 1: ${c.phone1}`,
+          `No. Tlp 2: ${c.phone2Name || '-'} - ${c.phone2 || '-'} (${c.relation || '-'})`,
+          `Alamat: ${c.address}, Kel. ${c.kelurahan || '-'}, Kec. ${c.kecamatan || '-'}`,
+          `Instagram: ${c.instagram || '-'}`,
+          `Sumber Info: ${c.source}`,
+          `Diskon: ${c.discount} | Status: ${c.status} (${c.category})`,
+          `Tanggal Registrasi: ${c.regDate}`
+        ].join('\n'));
+      });
+
+      document.getElementById('btn-export-csv-top').addEventListener('click', exportCSV);
+      document.getElementById('btn-export-csv-arsip').addEventListener('click', exportCSV);
+      document.getElementById('btn-export-json').addEventListener('click', exportJSON);
+      document.getElementById('input-import-json').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (!Array.isArray(parsed.customers)) throw new Error('Invalid');
+            state.customers = parsed.customers;
+            state.lastSeq = Number(parsed.lastSeq) || parsed.customers.length;
+            saveState();
+            updateCounts();
+            renderRingkasan();
+            renderCustomerKPI();
+            renderDatabase();
+            refreshAutoIdIfNew();
+            showToast(`Berhasil restore ${state.customers.length} customer.`);
+          } catch (err) {
+            showToast('File backup JSON tidak valid.', 'error');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('btn-confirm-cancel').addEventListener('click', () => {
+        confirmCallback = null;
+        document.getElementById('modal-confirm').classList.add('hidden');
+      });
+      document.getElementById('btn-confirm-ok').addEventListener('click', () => {
+        const cb = confirmCallback;
+        confirmCallback = null;
+        document.getElementById('modal-confirm').classList.add('hidden');
+        if (cb) cb();
+      });
+
+      ['modal-detail', 'modal-confirm'].forEach(id => {
+        document.getElementById(id).addEventListener('click', e => {
+          if (e.target.id === id) document.getElementById(id).classList.add('hidden');
+        });
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initEvents();
+      navigateTo('ringkasan');
+      if (clockInterval) clearInterval(clockInterval);
+      updateClockAndAutoFields();
+      clockInterval = setInterval(updateClockAndAutoFields, 1000);
+    });
+  </script>
+</body>
+</html>
